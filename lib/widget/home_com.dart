@@ -1,42 +1,30 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+//import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:my_app4/cubit/counter_cubit.dart';
+//import 'package:my_app4/cubit/counter_cubit.dart';
 
-class ButtonAdd extends StatelessWidget {
-  const ButtonAdd({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: () {
-        context.read<CounterCubit>().increment();
-      },
-      icon: Icon(Icons.add, size: 40),
-    );
-  }
-}
-
-class Buttonremove extends StatelessWidget {
-  const Buttonremove({super.key});
+class ButtonCounter extends StatelessWidget {
+  final void Function()? onPressed;
+  final IconData icon;
+  const ButtonCounter({super.key, required this.onPressed, required this.icon});
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: () {
-        context.read<CounterCubit>().decrement();
-      },
-      icon: Icon(Icons.remove, size: 40),
-    );
+    return IconButton(onPressed: onPressed, icon: Icon(icon));
   }
 }
 
 class Textcounter extends StatelessWidget {
   final int Counter;
-  const Textcounter({super.key, required this.Counter});
+  final Color color;
+  const Textcounter({
+    super.key,
+    required this.Counter,
+    this.color = Colors.black,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Text("${Counter}", style: TextStyle(fontSize: 50));
+    return Text("${Counter}", style: TextStyle(fontSize: 50, color: color));
   }
 }

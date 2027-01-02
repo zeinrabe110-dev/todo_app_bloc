@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:my_app4/Cubit/post_cubit.dart';
 
-import 'package:my_app4/cubit/counter_cubit.dart';
 import 'package:my_app4/home.dart';
 
 // import 'package:my_app4/home.dart';
@@ -24,7 +24,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => CounterCubit(),
+      create: (context) => PostCubit(),
       child: MaterialApp(debugShowCheckedModeBanner: false, home: Homepage()),
     );
   }
